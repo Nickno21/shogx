@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShogX Bot — Modernizada</title>
+  <meta name="description" content="ShogX Bot — protección inteligente, minimalista y moderna." />
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="ShogX Bot — Protección inteligente"/>
+  <meta property="og:description" content="Automatiza la moderación y protege tu comunidad."/>
+  <meta property="og:image" content="https://cdn.discordapp.com/icons/1444868961857441804/cf8c4aa7a70b05fb80b62d177500a356.png"/>
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <style>
+    :root {
+      --f-bg-dark:#071024;
+      --f-panel:#0b1220;
+      --f-accent1:#7c3aed;
+      --f-accent2:#06b6d4;
+      --radius:14px
+    }
+    [data-theme="light"]{
+      --f-bg-dark:#f7fafc;
+      --f-panel:#ffffff;
+      --f-accent1:#7c3aed;
+      --f-accent2:#06b6d4;
+    }
+    body{ font-family:Inter,system-ui; -webkit-font-smoothing:antialiased; transition: background 0.3s, color 0.3s; }
+    .focus-ring:focus{ outline:3px solid rgba(124,58,237,0.3); outline-offset:3px }
+    @media (prefers-reduced-motion:reduce){ .motion-safe{ animation:none !important; transition:none !important } }
+    .card-shadow{ box-shadow:0 8px 28px rgba(2,6,23,0.36) }
+    .glass{ background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03) }
+    .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden}
+    .focus:not-sr-only{position:static}
+    .transition-all{transition:all 0.3s ease-in-out;}
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .accordion-active { max-height: 200px; }
+  </style>
+</head>
+<body class="bg-[color:var(--f-bg-dark)] text-slate-100" data-theme="dark">
+
+<a class="sr-only focus:not-sr-only" href="#main">Saltar al contenido</a>
+
+<!-- Header -->
+<header class="flex items-center justify-between p-4 max-w-6xl mx-auto relative sticky top-0 bg-[color:var(--f-bg-dark)] z-50">
+  <div class="flex items-center gap-3">
+    <img src="https://cdn.discordapp.com/icons/1444868961857441804/cf8c4aa7a70b05fb80b62d177500a356.png?format=webp" alt="FluxBot Logo" class="w-16 h-16 rounded-full">
+    <div>
+      <div class="text-xl font-bold text-slate-100">ShogXBot</div>
+      <div class="text-sm text-slate-400">Protección inteligente y minimalista</div>
+    </div>
+  </div>
+
+  <nav class="hidden md:flex items-center gap-4">
+    <a href="#main" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition-all">Inicio</a>
+    <a href="#plans" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition-all">Planes</a>
+    <a href="#features" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition-all">Funciones</a>
+    <a href="#faq" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition-all">FAQ</a>
+    <a href="#invite" class="px-3 py-2 rounded-lg bg-gradient-to-r from-[color:var(--f-accent1)] to-[color:var(--f-accent2)] text-slate-900 font-semibold">Invitar</a>
+  </nav>
+
+  <!-- Hamburger -->
+  <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 rounded-md focus-ring text-xl">☰</button>
+</header>
+
+<!-- Mobile Menu -->
+<nav id="mobileMenu" class="hidden fixed inset-0 bg-[color:var(--f-bg-dark)] bg-opacity-95 z-40 flex flex-col items-center justify-center gap-4 text-xl md:hidden">
+  <a href="#main" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition-all" onclick="toggleMenu()">Inicio</a>
+  <a href="#plans" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition-all" onclick="toggleMenu()">Planes</a>
+  <a href="#features" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition-all" onclick="toggleMenu()">Funciones</a>
+  <a href="#faq" class="px-3 py-2 rounded-lg hover:bg-slate-800 transition-all" onclick="toggleMenu()">FAQ</a>
+  <a href="#invite" class="px-3 py-2 rounded-lg bg-gradient-to-r from-[color:var(--f-accent1)] to-[color:var(--f-accent2)] text-slate-900 font-semibold" onclick="toggleMenu()">Invitar</a>
+</nav>
+
+<main id="main" class="max-w-6xl mx-auto px-6 md:px-8">
+
+  <!-- Hero -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center min-h-[68vh] mt-6">
+    <div>
+      <p class="text-sm text-slate-400 mb-3">Protección · Moderación · Comunidad</p>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight bg-clip-text text-transparent bg-gradient-to-r from-[color:var(--f-accent1)] to-[color:var(--f-accent2)]">ShogX Bot — Protección inteligente y minimalista</h1>
+      <p class="mt-4 text-slate-300 max-w-2xl">Automatiza la moderación, evita raids y protege tu comunidad con funciones avanzadas y fáciles de usar.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="https://tudashboard.link" class="inline-flex items-center gap-2 rounded-lg bg-white text-black px-4 py-2 font-semibold shadow-lg">Dashboard</a>
+        <a href="#invite" class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[color:var(--f-accent1)] to-[color:var(--f-accent2)] px-4 py-2 text-slate-900 font-semibold shadow-lg">Invitar</a>
+      </div>
+    </div>
+
+    <!-- Planes con pestañas -->
+    <aside id="plans" class="relative">
+      <div class="glass rounded-2xl p-5">
+        <!-- Tabs -->
+        <div class="flex gap-2 mb-4">
+          <button class="tab-btn flex-1 py-2 px-4 rounded-lg font-semibold bg-slate-800 text-white transition-all" data-tab="basic">Basic</button>
+          <button class="tab-btn flex-1 py-2 px-4 rounded-lg font-semibold bg-slate-800/60 text-white transition-all" data-tab="pro">Pro</button>
+          <button class="tab-btn flex-1 py-2 px-4 rounded-lg font-semibold bg-slate-800/60 text-white transition-all" data-tab="ultra">Ultra</button>
+        </div>
+
+        <!-- Contenido de Tabs -->
+        <div id="plansContent">
+          <!-- Basic -->
+          <div class="tab-content" data-tab="basic">
+            <h3 class="text-lg font-bold mb-2">Basic</h3>
+            <p class="text-slate-300 mb-2">Ideal para comunidades pequeñas.</p>
+            <ul class="text-sm text-slate-400 mb-2 space-y-1">
+              <li>✅ Anti-raid básico</li>
+              <li>✅ Anti-spam básico</li>
+              <li>✅ Logs simples</li>
+              <li>✅ Soporte comunitario</li>
+              <li>✅ Acceso a comandos básicos</li>
+            </ul>
+            <div class="flex justify-between items-center mt-4">
+              <span class="text-xl font-bold text-slate-50">$0 / mes</span>
+              <button class="px-3 py-2 bg-gradient-to-r from-[color:var(--f-accent1)] to-[color:var(--f-accent2)] rounded-lg text-slate-900 font-semibold transition-all">Seleccionar</button>
+            </div>
+          </div>
+
+          <!-- Pro -->
+          <div class="tab-content hidden" data-tab="pro">
+            <h3 class="text-lg font-bold mb-2">Pro</h3>
+            <p class="text-slate-300 mb-2">Más reglas y prioridad.</p>
+            <ul class="text-sm text-slate-400 mb-2 space-y-1">
+              <li>✅ Anti-raid avanzado</li>
+              <li>✅ Anti-spam inteligente</li>
+              <li>✅ Logs completos</li>
+              <li>✅ Soporte prioritario</li>
+              <li>✅ Acceso a comandos premium</li>
+            </ul>
+            <div class="flex justify-between items-center mt-4">
+              <span class="text-xl font-bold text-slate-50">$9.99 / mes</span>
+              <button class="px-3 py-2 bg-gradient-to-r from-[color:var(--f-accent1)] to-[color:var(--f-accent2)] rounded-lg text-slate-900 font-semibold transition-all">Seleccionar</button>
+            </div>
+          </div>
+
+          <!-- Ultra -->
+          <div class="tab-content hidden" data-tab="ultra">
+            <h3 class="text-lg font-bold mb-2">Ultra</h3>
+            <p class="text-slate-300 mb-2">Funciones completas y soporte dedicado.</p>
+            <ul class="text-sm text-slate-400 mb-2 space-y-1">
+              <li>✅ Todas las funciones Pro</li>
+              <li>✅ SLA y soporte dedicado</li>
+              <li>✅ Integraciones avanzadas</li>
+              <li>✅ Control total del dashboard</li>
+              <li>✅ Acceso a todos los comandos</li>
+            </ul>
+            <div class="flex justify-between items-center mt-4">
+              <span class="text-xl font-bold text-slate-50">$29.99 / mes</span>
+              <button class="px-3 py-2 bg-gradient-to-r from-[color:var(--f-accent1)] to-[color:var(--f-accent2)] rounded-lg text-slate-900 font-semibold transition-all">Seleccionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="mt-12">
+    <h2 class="text-2xl font-bold">Características</h2>
+    <p class="text-slate-400 mt-2">Concentradas para facilitar tu moderación.</p>
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <article class="glass p-4 rounded-xl hover:scale-105 transition-all"><h3 class="font-semibold">Anti-raid</h3><p class="text-slate-300 text-sm mt-1">Protección adaptativa contra ataques masivos.</p></article>
+      <article class="glass p-4 rounded-xl hover:scale-105 transition-all"><h3 class="font-semibold">Anti-spam</h3><p class="text-slate-300 text-sm mt-1">Filtro inteligente para mensajes no deseados.</p></article>
+      <article class="glass p-4 rounded-xl hover:scale-105 transition-all"><h3 class="font-semibold">Moderación colaborativa</h3><p class="text-slate-300 text-sm mt-1">Roles y acciones auditables.</p></article>
+      <article class="glass p-4 rounded-xl hover:scale-105 transition-all"><h3 class="font-semibold">APIs & Webhooks</h3><p class="text-slate-300 text-sm mt-1">Integración avanzada con otras plataformas.</p></article>
+      <article class="glass p-4 rounded-xl hover:scale-105 transition-all"><h3 class="font-semibold">Logs & Reports</h3><p class="text-slate-300 text-sm mt-1">Registros detallados de actividad y eventos.</p></article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mt-12">
+    <h2 class="text-2xl font-bold">Preguntas Frecuentes</h2>
+    <div class="mt-6 space-y-2">
+      <div class="accordion-item bg-[color:var(--f-panel)] rounded-lg p-4 cursor-pointer transition-all">
+        <h3 class="font-semibold">¿Cómo instalo ShogX Bot en mi servidor?</h3>
+        <div class="accordion-content text-slate-300 mt-2">Simplemente haz click en el botón “Invitar” y sigue los pasos en Discord.</div>
+      </div>
+      <div class="accordion-item bg-[color:var(--f-panel)] rounded-lg p-4 cursor-pointer transition-all">
+        <h3 class="font-semibold">¿Puedo usarlo gratis?</h3>
+        <div class="accordion-content text-slate-300 mt-2">Sí, el plan Basic es completamente gratuito y funcional para comunidades pequeñas.</div>
+      </div>
+      <div class="accordion-item bg-[color:var(--f-panel)] rounded-lg p-4 cursor-pointer transition-all">
+        <h3 class="font-semibold">¿Qué pasa si mi comunidad crece?</h3>
+        <div class="accordion-content text-slate-300 mt-2">Puedes cambiar al plan Pro o Ultra para funciones avanzadas y soporte prioritario.</div>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<!-- Scroll Top -->
+<button id="scrollTop" class="fixed bottom-6 right-6 p-3 rounded-full bg-[color:var(--f-accent1)] text-slate-900 shadow-lg hidden transition-all">↑</button>
+
+<!-- Scripts -->
+<script>
+  // Menú hamburguesa
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function toggleMenu() {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', !expanded);
+    mobileMenu.classList.toggle('hidden');
+  }
+  menuBtn.addEventListener('click', toggleMenu);
+
+  // Tabs de planes
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-tab');
+      tabContents.forEach(content => content.classList.add('hidden'));
+      document.querySelector(`.tab-content[data-tab="${tab}"]`).classList.remove('hidden');
+
+      tabButtons.forEach(b => {
+        b.classList.remove('bg-slate-800');
+        b.classList.add('bg-slate-800/60');
+      });
+      btn.classList.add('bg-slate-800');
+      btn.classList.remove('bg-slate-800/60');
+    });
+  });
+
+  // Accordion FAQ
+  document.querySelectorAll('.accordion-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const content = item.querySelector('.accordion-content');
+      content.classList.toggle('accordion-active');
+    });
+  });
+
+  // Scroll Top
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 300){
+      scrollTopBtn.classList.remove('hidden');
+    } else {
+      scrollTopBtn.classList.add('hidden');
+    }
+  });
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target){
+        target.scrollIntoView({behavior:'smooth'});
+      }
+    });
+  });
+</script>
+  <script defer>
+  (function(){
+    const $=s=>document.querySelector(s);
+    const THEME_KEY='fb:theme:v2';
+    const themeToggle=$('#themeToggle');
+
+    function applyTheme(t){document.documentElement.setAttribute('data-theme',t);themeToggle.setAttribute('aria-pressed',String(t==='light'));localStorage.setItem(THEME_KEY,t)}
+
+    applyTheme(localStorage.getItem(THEME_KEY)||'dark');
+    themeToggle.addEventListener('click',()=>applyTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light'));
+
+    const menuBtn=$('#menuBtn');
+    const mobileMenu=$('#mobileMenu');
+    if(menuBtn){menuBtn.addEventListener('click',()=>{const o=menuBtn.getAttribute('aria-expanded')==='true';menuBtn.setAttribute('aria-expanded',String(!o));mobileMenu.style.display=o?'none':'block';mobileMenu.setAttribute('aria-hidden',String(o));});}
+
+    const scanNow=$('#scanNow'); const formStatus=$('#formStatus');
+    if(scanNow){scanNow.addEventListener('click',()=>{scanNow.disabled=true;scanNow.textContent='Escaneando…';let p=0;const t=setInterval(()=>{p+=12;if(p>=100){clearInterval(t);scanNow.disabled=false;scanNow.textContent='Escanear';formStatus.textContent='Escaneo finalizado';setTimeout(()=>formStatus.textContent='',2400);}else scanNow.textContent='Escaneando '+p+'%';},260);});}
+
+    const form=$('#contactForm');
+    if(form){form.addEventListener('submit',e=>{e.preventDefault();const name=$('#name').value.trim(), email=$('#email').value.trim(), msg=$('#message').value.trim();if(!name||!email||!msg){formStatus.textContent='Completa todos los campos';return}formStatus.textContent='Enviando…';setTimeout(()=>{formStatus.textContent='Gracias — te contactaremos pronto';form.reset();},900);});}
+  })();
+  </script>
+
+  <style>
+    .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden}
+    .focus:not-sr-only{position:static}
+  </style>
+
+  <!-- Consola interactiva -->
+<!-- Discord + Consola Interactiva -->
+<section class="p-6 max-w-6xl mx-auto mt-10">
+  <h2 class="text-2xl font-bold mb-4 text-center text-slate-100">Interactúa y protege tu comunidad</h2>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    
+    <!-- Widget Discord -->
+    <div class="glass rounded-2xl shadow-lg overflow-hidden w-full h-[500px]">
+      <iframe 
+        src="https://discord.com/widget?id=1444868961857441804&theme=dark" 
+        width="100%" 
+        height="100%" 
+        allowtransparency="true" 
+        frameborder="0"
+        loading="lazy"
+        class="block"
+      ></iframe>
+    </div>
+    
+    <!-- Consola Interactiva -->
+    <div class="glass rounded-2xl shadow-lg p-4 w-full h-[500px] flex flex-col">
+      <h3 class="text-lg font-bold mb-2 text-center">Consola de Comandos</h3>
+      <div id="consoleOutput" class="bg-black text-green-400 font-mono p-4 flex-1 overflow-y-auto rounded-lg shadow-inner">
+        <p>Escribe un comando para iniciar…</p>
+      </div>
+      <div class="mt-4 flex gap-2">
+        <input id="consoleInput" type="text" class="flex-1 p-3 rounded-lg bg-neutral-800 text-white outline-none" placeholder="Ej: /help" />
+        <button id="consoleSend" class="px-4 py-2 bg-green-600 text-white font-bold rounded-lg">Enviar</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+
+(function () {
+  'use strict';
+
+  /* =========================
+     CONFIG / ELEMENTOS
+     ========================= */
+  const USE_AI = false; // cambiar a false si no querés usar la ia 
+  const API_ENDPOINT = 'Api Ejemplo'; // cambiar al endpoint real que procese IA (POST JSON { user, msg })
+  const AI_TIMEOUT_MS = 3500; // timeout para llamar a IA
+
+  // Selectores del DOM 
+  const messagesEl = document.getElementById('messages') || document.getElementById('consoleOutput') || document.createElement('div');
+  const chatInput = document.getElementById('chatInput') || document.getElementById('consoleInput') || (function(){ const i = document.createElement('input'); i.id='chatInput'; return i; })();
+  const sendBtn = document.getElementById('sendBtn') || document.getElementById('consoleSend') || (function(){ const b = document.createElement('button'); b.id='sendBtn'; return b; })();
+  const nameInput = document.getElementById('nameInput') || document.getElementById('name') || (function(){ const n=document.createElement('input'); n.id='nameInput'; return n; })();
+  const userListEl = document.getElementById('userList') || (function(){ const ul=document.createElement('ul'); ul.id='userList'; return ul; })();
+
+  // opcionales para estado / logs
+  const formStatus = document.getElementById('formStatus') || null;
+
+  /* =========================
+     ESTADO GLOBAL
+     ========================= */
+  const defaultUsers = [
+    { id: 1, name: "Carlos", role: "user" },
+    { id: 2, name: "Ana", role: "user" },
+    { id: 3, name: "Lucía", role: "mod" },
+    { id: 4, name: "Pedro", role: "user" },
+    { id: 5, name: "Santiago", role: "user" },
+    { id: 6, name: "María", role: "user" },
+    { id: 7, name: "Leo", role: "user" },
+    { id: 8, name: "Agustín", role: "user" },
+    { id: 9, name: "Romi", role: "user" },
+    { id: 10, name: "Kiara", role: "user" }
+  ];
+
+  let users = structuredClone(defaultUsers);
+  let messageStore = [];
+  let raidActive = false;
+  let raidTimer = null;
+  let autoTalkTimer = null;
+  let mutedUsers = new Set();
+  let bannedUsers = new Set();
+  let soundsEnabled = false; // activar si querés reproducir efectos (usa WebAudio simple)
+  const logs = [];
+
+  /* =========================
+     UTILIDADES
+     ========================= */
+  function timeNow() {
+    const d = new Date();
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function safeText(s, max=800) {
+    if (typeof s !== 'string') s = String(s || '');
+    // eliminar caracteres raros y cortar
+    return s.replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+
+  function pushLog(level, text) {
+    const entry = { ts: Date.now(), time: timeNow(), level, text };
+    logs.push(entry);
+    // opcional: mostrar en console
+    if (level === 'error') console.error('[ChatLog]', text); else console.log('[ChatLog]', text);
+  }
+
+  /* =========================
+     RENDER / DOM
+     ========================= */
+  function renderUserList() {
+    if (!userListEl) return;
+    userListEl.innerHTML = '';
+    users.forEach(u => {
+      const li = document.createElement('li');
+      li.className = "flex items-center gap-2";
+      const dot = document.createElement('span');
+      dot.className = 'w-2 h-2 rounded-full inline-block';
+      dot.style.backgroundColor = bannedUsers.has(u.name) ? '#ef4444' : '#34d399';
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = u.name + (u.role === 'mod' ? ' (MOD)' : '');
+      li.appendChild(dot);
+      li.appendChild(nameSpan);
+      userListEl.appendChild(li);
+    });
+  }
+
+  function createAvatarInitial(name) {
+    return (name && name[0]) ? name[0].toUpperCase() : '?';
+  }
+
+  function appendMsgToDOM(msgObj) {
+    try {
+      // ensure messagesEl is present
+      if (!messagesEl) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'msg-row flex gap-3 my-2 items-start';
+
+      // avatar
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center font-bold';
+      avatar.style.background = '#0f172a';
+      avatar.style.color = '#c7d2fe';
+      avatar.textContent = createAvatarInitial(msgObj.user.name || '•');
+
+      // content
+      const content = document.createElement('div');
+      content.style.flex = '1';
+
+      const nameRow = document.createElement('div');
+      nameRow.style.display = 'flex';
+      nameRow.style.alignItems = 'center';
+      nameRow.style.gap = '8px';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'font-semibold';
+      nameSpan.textContent = msgObj.user.name || 'Anon';
+
+      if (msgObj.user.role === 'mod' || msgObj.user.role === 'bot') {
+        const badge = document.createElement('span');
+        badge.className = 'ml-1 text-xs px-1 rounded';
+        badge.style.background = '#0ea5a6';
+        badge.style.color = '#001219';
+        badge.textContent = msgObj.user.role.toUpperCase();
+        nameRow.appendChild(badge);
+      }
+
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'timestamp text-xs text-slate-400';
+      timeSpan.textContent = msgObj.timestamp || timeNow();
+      timeSpan.style.marginLeft = 'auto';
+
+      nameRow.appendChild(nameSpan);
+      nameRow.appendChild(timeSpan);
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble p-2 rounded-md mt-1';
+      bubble.style.maxWidth = '70%';
+      bubble.style.whiteSpace = 'pre-wrap';
+
+      if (msgObj.user.type === 'me') {
+        bubble.style.background = '#2563eb';
+        bubble.style.color = '#fff';
+        bubble.style.marginLeft = 'auto';
+      } else if (msgObj.user.type === 'bot') {
+        bubble.style.background = '#0b1220';
+        bubble.style.color = '#86efac';
+      } else {
+        bubble.style.background = '#0b1220';
+        bubble.style.color = msgObj.deleted ? 'rgba(140,140,140,0.95)' : '#dbeafe';
+      }
+
+      bubble.textContent = msgObj.text;
+
+      content.appendChild(nameRow);
+      content.appendChild(bubble);
+
+      wrap.appendChild(avatar);
+      wrap.appendChild(content);
+
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    } catch (err) {
+      pushLog('error', 'appendMsgToDOM: ' + err);
+    }
+  }
+
+  function appendSystem(text) {
+    const sys = {
+      id: 'sys_' + Date.now(),
+      user: { name: 'ShogX Bot', type: 'bot', role: 'bot' },
+      text: safeText(text, 500),
+      deleted: false,
+      timestamp: timeNow()
+    };
+    messageStore.push(sys);
+    appendMsgToDOM(sys);
+  }
+
+  function renderAll() {
+    messagesEl.innerHTML = '';
+    messageStore.forEach(m => appendMsgToDOM(m));
+  }
+
+  /* =========================
+     MODERACIÓN
+     ========================= */
+  function isSuspicious(text) {
+    if (!text) return false;
+    const s = text.toLowerCase();
+    const spamWords = ['free nitro', 'join my', 'click here', 'http', 'robux', 'buy followers', 'discord.gg', 'susy server', 'join now', 'free robux', 'visit', 'GET RICH', 'FREE NITRO', 'CLICK HERE'];
+    return spamWords.some(w => s.includes(w));
+  }
+
+  function moderateMessage(msg) {
+    if (!msg || msg.deleted) return;
+    msg.deleted = true;
+    msg._origText = msg.text;
+    msg.text = "Mensaje eliminado por moderación";
+    mutedUsers.add(msg.user.name);
+    pushLog('info', `Mensaje de ${msg.user.name} eliminado por moderación.`);
+    renderAll();
+    appendSystem(`ShogX Bot: Mensaje eliminado y usuario ${msg.user.name} marcado.`);
+    maybePlaySound('moderate');
+  }
+
+  function banUser(name) {
+    if (!name) return;
+    bannedUsers.add(name);
+    // marcar mensajes
+    messageStore.forEach(m => {
+      if (m.user && m.user.name === name) {
+        m.deleted = true;
+        m._origText = m.text;
+        m.text = "Usuario expulsado (ban)";
+        m.user.muted = true;
+      }
+    });
+    renderAll();
+    appendSystem(`ShogX Bot: ${name} ha sido expulsado (ban).`);
+    pushLog('info', `Usuario ${name} baneado.`);
+    maybePlaySound('ban');
+  }
+
+  function muteUser(name, durationSec = 0) {
+    if (!name) return;
+    mutedUsers.add(name);
+    appendSystem(`ShogX Bot: ${name} silenciado${durationSec ? ` por ${durationSec}s` : "."}`);
+    pushLog('info', `Usuario ${name} silenciado (${durationSec}s).`);
+    maybePlaySound('mute');
+    if (durationSec > 0) {
+      setTimeout(() => {
+        mutedUsers.delete(name);
+        appendSystem(`ShogX Bot: ${name} volvió a hablar.`);
+        pushLog('info', `Usuario ${name} des-silenciado.`);
+      }, durationSec * 1000);
+    }
+  }
+
+  function kickUser(name) {
+    if (!name) return;
+    // quitar de users si existe
+    users = users.filter(u => u.name !== name);
+    // marcar mensajes
+    messageStore.forEach(m => {
+      if (m.user && m.user.name === name && !m.deleted) {
+        m.deleted = true;
+        m._origText = m.text;
+        m.text = "Usuario expulsado (kick)";
+      }
+    });
+    renderAll();
+    renderUserList();
+    appendSystem(`ShogX Bot: ${name} fue expulsado (kick).`);
+    pushLog('info', `Usuario ${name} kicked.`);
+    maybePlaySound('kick');
+  }
+
+  /* =========================
+     Mensajería / Pipeline
+     ========================= */
+  function addMessage(userName, text, opts = {}) {
+    try {
+      if (!userName) userName = 'Anon';
+      if (bannedUsers.has(userName)) {
+        pushLog('warn', `Intento de mensaje de usuario baneado: ${userName}`);
+        return null; // ignorar a baneados
+      }
+
+      const id = 'm_' + Math.random().toString(36).slice(2, 9);
+      const userDef = users.find(u => u.name === userName) || { name: userName, role: 'user' };
+      const user = {
+        name: userDef.name,
+        type: opts.type || (opts.me ? 'me' : (opts.isBot ? 'bot' : 'npc')),
+        role: userDef.role || 'user',
+        muted: !!(mutedUsers.has(userDef.name))
+      };
+
+      // si está silenciado -> registrar aviso y no enviar
+      if (mutedUsers.has(user.name) && user.type !== 'bot') {
+        pushLog('info', `Usuario ${user.name} intentó hablar pero está silenciado`);
+        appendSystem(`Usuario ${user.name} está silenciado — mensaje no enviado.`);
+        return null;
+      }
+
+      const cleanText = safeText(text || '', 1000);
+      const msg = { id, user, text: cleanText, deleted: false, timestamp: timeNow() };
+      messageStore.push(msg);
+
+      // moderación automática: spam / links sospechosos
+      if (isSuspicious(cleanText)) {
+        setTimeout(() => moderateMessage(msg), 400 + Math.random() * 700);
+      }
+
+      appendMsgToDOM(msg);
+      return msg;
+    } catch (err) {
+      pushLog('error', 'addMessage: ' + err);
+      return null;
+    }
+  }
+
+  /* =========================
+     IA: safeCall + fallback
+     ========================= */
+  function fallbackAI(user, prompt) {
+    const respuestas = [
+      "Interesante, contame más.",
+      "Mmm, creo que te entiendo.",
+      "¿Posta? No sabía eso.",
+      "Jajaja, me hiciste reír.",
+      "¿Y ahora qué hacemos?",
+      "A veces pasa, no te preocupes.",
+      "¡Qué buena onda!",
+      "Suena lógico."
+    ];
+    return respuestas[Math.floor(Math.random() * respuestas.length)];
+  }
+
+  async function safeCallAI(user, message) {
+    // si USE_AI false -> fallback rápidamente
+    if (!USE_AI) return fallbackAI(user, message);
+
+    // protección por timeout
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+
+    try {
+      const res = await fetch(API_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user, msg: message }),
+        signal: controller.signal
+      });
+
+      clearTimeout(id);
+
+      if (!res.ok) {
+        pushLog('warn', `IA respondió con status ${res.status}`);
+        return fallbackAI(user, message);
+      }
+
+      const data = await res.json();
+      if (!data || (!data.text && !data.reply)) {
+        pushLog('warn', 'IA devolvió payload vacío, uso fallback');
+        return fallbackAI(user, message);
+      }
+
+      const out = data.text || data.reply || String(data);
+      return safeText(String(out || ''), 800);
+    } catch (err) {
+      clearTimeout(id);
+      pushLog('error', 'safeCallAI error: ' + (err && err.message ? err.message : err));
+      return fallbackAI(user, message);
+    }
+  }
+
+  /* =========================
+     NPC ENGINE
+     ========================= */
+  function pickRandomUser() {
+    if (!users || users.length === 0) return 'Anon';
+    const candidates = users.filter(u => !bannedUsers.has(u.name));
+    if (candidates.length === 0) return 'Anon';
+    return candidates[Math.floor(Math.random() * candidates.length)].name;
+  }
+
+  async function npcSmartReply(username, text) {
+    try {
+      const replyText = await safeCallAI(username, text);
+      // proteger: no repetir links peligrosos
+      addMessage(username, replyText, { type: 'npc' });
+    } catch (err) {
+      pushLog('error', 'npcSmartReply: ' + err);
+    }
+  }
+
+  async function npcTalkCycle() {
+    try {
+      // posible iniciar raid con baja probabilidad si no hay raid
+      if (Math.random() < 0.035 && !raidActive) {
+        startRaid();
+        return;
+      }
+
+      // conversación normal: 1-2 mensajes
+      if (Math.random() < 0.6) {
+        const u1 = pickRandomUser();
+        const text1 = await safeCallAI(u1, 'small talk'); // pequeña prompt
+        addMessage(u1, text1, { type: 'npc' });
+
+        if (Math.random() < 0.55) {
+          setTimeout(async () => {
+            const u2 = pickRandomUser();
+            if (u2 === u1) return;
+            const reply = await safeCallAI(u2, text1);
+            addMessage(u2, reply, { type: 'npc' });
+          }, 600 + Math.random() * 1200);
+        }
+      }
+    } catch (err) {
+      pushLog('error', 'npcTalkCycle: ' + err);
+    }
+  }
+
+  /* =========================
+     RAID SYSTEM
+     ========================= */
+  function startRaid(manual = false) {
+    if (raidActive) return;
+    raidActive = true;
+    appendSystem("⚠️ Patrón sospechoso detectado — actividad masiva (raid) iniciada.");
+    pushLog('warn', 'Raid iniciado');
+
+    // spawn muchos mensajes de raiders en intervalos cortos
+    raidTimer = setInterval(() => {
+      const raider = 'RAIDER_' + Math.floor(Math.random() * 9999);
+      const spamPool = [
+        'JOIN NOW!!! https://raid.shogx',
+        'FREE NITRO CLICK HERE',
+        'VISIT http://scam.shogx',
+        'SPAM SPAM SPAM',
+        'GET RICH QUICK! CLICK'
+      ];
+      const text = spamPool[Math.floor(Math.random() * spamPool.length)];
+      const m = addMessage(raider, text, { type: 'npc' });
+      // algunos moderados automáticamente
+      if (Math.random() < 0.55 && m) {
+        setTimeout(() => moderateMessage(m), 150 + Math.random() * 700);
+      }
+    }, 140);
+
+    // si no es manual, detener rápido (evita bloqueo permanente)
+    if (!manual) {
+      setTimeout(() => stopRaid(), 2200 + Math.random() * 1200);
+    }
+    maybePlaySound('alert');
+  }
+
+  function stopRaid() {
+    if (!raidActive) return;
+    raidActive = false;
+    if (raidTimer) clearInterval(raidTimer);
+    raidTimer = null;
+    appendSystem("🧹 ShogX Bot: Raid bloqueado. Acciones automáticas aplicadas.");
+    pushLog('info', 'Raid detenido');
+
+    // marcar mensajes finales de raiders
+    messageStore.slice(-120).forEach(m => {
+      if (m.user && m.user.name && m.user.name.startsWith('RAIDER_') && !m.deleted) {
+        m.deleted = true;
+        m._origText = m.text;
+        m.text = "Mensaje eliminado por moderación";
+        mutedUsers.add(m.user.name);
+      }
+    });
+    renderAll();
+    maybePlaySound('success');
+  }
+
+  /* =========================
+     COMANDOS (incluye /kick, /ban, /mute, /raid, /clear, /addnpc, /help, /warn)
+     ========================= */
+  function handleCommand(text, author) {
+    const parts = text.trim().split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+
+    try {
+      if (cmd === '/help') {
+        appendSystem('/help — comandos: /help, /raid start, /raid stop, /clear, /ban <user>, /mute <user> [sec], /warn <user>, /kick <user>, /addnpc <name>');
+      } else if (cmd === '/raid' && parts[1] === 'start') {
+        startRaid(true);
+      } else if (cmd === '/raid' && parts[1] === 'stop') {
+        stopRaid();
+      } else if (cmd === '/clear') {
+        messageStore = [];
+        renderAll();
+        appendSystem('Chat limpiado.');
+        pushLog('info', `${author} limpió el chat`);
+      } else if ((cmd === '/ban' || cmd === '/b') && parts[1]) {
+        banUser(parts[1]);
+      } else if ((cmd === '/mute') && parts[1]) {
+        const sec = parseInt(parts[2] || '0') || 0;
+        muteUser(parts[1], sec);
+      } else if ((cmd === '/warn' || cmd === '/w') && parts[1]) {
+        appendSystem(`⚠️ Advertencia a ${parts[1]} por conducta inadecuada.`);
+      } else if ((cmd === '/kick') && parts[1]) {
+        kickUser(parts[1]);
+      } else if ((cmd === '/addnpc') && parts[1]) {
+        addNPC(parts[1]);
+      } else {
+        appendSystem('Comando desconocido. Usa /help');
+      }
+    } catch (err) {
+      pushLog('error', `handleCommand error: ${err}`);
+      appendSystem('Error procesando comando.');
+    }
+  }
+
+  /* =========================
+     FUNCIONES AUX: addNPC, sonidos
+     ========================= */
+  function addNPC(name) {
+    if (!name) return;
+    // evitar duplicados
+    if (users.some(u => u.name === name)) {
+      appendSystem(`Usuario ${name} ya existe.`);
+      return;
+    }
+    const newId = (users.length ? Math.max(...users.map(u => u.id)) + 1 : 1);
+    users.push({ id: newId, name, role: 'user' });
+    renderUserList();
+    appendSystem(`NPC ${name} añadido.`);
+    pushLog('info', `NPC ${name} agregado`);
+    maybePlaySound('add');
+  }
+
+  // Sonidos muy simples con WebAudio (no cargamos archivos)
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!soundsEnabled) return false;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return true;
+    } catch (err) {
+      pushLog('warn', 'Audio no disponible: ' + err);
+      return false;
+    }
+  }
+
+  function maybePlaySound(type) {
+    if (!soundsEnabled) return;
+    if (!ensureAudio()) return;
+    try {
+      const ctx = audioCtx;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      switch (type) {
+        case 'alert': o.frequency.value = 880; g.gain.value = 0.02; break;
+        case 'moderate': o.frequency.value = 520; g.gain.value = 0.02; break;
+        case 'ban': o.frequency.value = 220; g.gain.value = 0.03; break;
+        case 'mute': o.frequency.value = 330; g.gain.value = 0.02; break;
+        case 'kick': o.frequency.value = 150; g.gain.value = 0.02; break;
+        case 'success': o.frequency.value = 660; g.gain.value = 0.02; break;
+        case 'add': o.frequency.value = 760; g.gain.value = 0.02; break;
+        default: o.frequency.value = 440; g.gain.value = 0.01;
+      }
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start();
+      setTimeout(() => { o.stop(); }, 120);
+    } catch (err) {
+      pushLog('warn', 'maybePlaySound error: ' + err);
+    }
+  }
+
+  /* =========================
+     ENTRADA DE USUARIO: envío y eventos
+     ========================= */
+  // Función pública reutilizable para enviar el mensaje del usuario (se mantiene simple)
+  async function sendUserMessage(name, text) {
+    if (!text || !text.trim()) return;
+    const author = (name && name.trim()) ? name.trim() : 'Tú';
+
+    // Comando
+    if (text.startsWith('/')) {
+      handleCommand(text, author);
+      return;
+    }
+
+    // añadir el propio mensaje
+    addMessage(author, text, { type: 'me', me: true });
+
+    // tras envíar, probabilidad de respuesta NPC
+    setTimeout(async () => {
+      try {
+        if (Math.random() < 0.55) {
+          const replier = pickRandomUser();
+          if (!bannedUsers.has(replier)) {
+            // Recurso IA para generar reply
+            const reply = await safeCallAI(replier, text);
+            addMessage(replier, reply, { type: 'npc' });
+          }
+        }
+      } catch (err) {
+        pushLog('error', 'reply error: ' + err);
+      }
+    }, 600 + Math.random() * 1200);
+  }
+
+  // bind al botón y Enter
+  (function bindInputs() {
+    if (sendBtn) {
+      sendBtn.addEventListener('click', () => {
+        try {
+          const name = (nameInput && nameInput.value) ? nameInput.value : (typeof window === 'object' && window.USER_NAME ? window.USER_NAME : 'Tú');
+          const text = (chatInput && chatInput.value) ? chatInput.value : '';
+          if (!text || !text.trim()) return;
+          sendUserMessage(name, text);
+          if (chatInput) chatInput.value = '';
+        } catch (err) {
+          pushLog('error', 'sendBtn click: ' + err);
+        }
+      });
+    }
+
+    if (chatInput) {
+      chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (sendBtn) sendBtn.click();
+        }
+      });
+    }
+  })();
+
+  /* =========================
+     STARTUP / MOTOR
+     ========================= */
+  function startEngine() {
+    try {
+      renderUserList();
+
+      // Mensajes iniciales
+      addMessage('Carlos', 'hola gente 😊', { type: 'npc' });
+      addMessage('Ana', 'buenas! alguien para jugar?', { type: 'npc' });
+      appendSystem('ShogX Bot: Moderación automática activada.');
+
+      // timer de NPC talk
+      autoTalkTimer = setInterval(npcTalkCycle, 3000 + Math.random() * 2000);
+
+      pushLog('info', 'Engine started');
+    } catch (err) {
+      pushLog('error', 'startEngine: ' + err);
+    }
+  }
+
+  // Iniciar
+  startEngine();
+
+  /* =========================
+     DEBUG / EXPOSICIÓN GLOBAL
+     ========================= */
+  window.__flux = {
+    addMessage,
+    addNPC,
+    startRaid,
+    stopRaid,
+    muteUser,
+    banUser,
+    kickUser,
+    users,
+    messageStore,
+    logs,
+    renderAll,
+    renderUserList,
+    setSoundsEnabled: (v) => { soundsEnabled = !!v; },
+    setUseAI: (v) => { window.location && console.warn('Cambiar USE_AI en la variable del script (no persistente en runtime).'); },
+  };
+
+  /* =========================
+     Protección final: guardias
+     ========================= */
+  // evitar memory leaks si se recarga
+  window.addEventListener && window.addEventListener('beforeunload', () => {
+    if (autoTalkTimer) clearInterval(autoTalkTimer);
+    if (raidTimer) clearInterval(raidTimer);
+  });
+
+})();
+</script>
+
+    <footer class="mt-12 py-8 text-center text-sm text-slate-400">ShogX Bot • Bot Multifunciones • © 2025</footer>
+</body>
+</html>
